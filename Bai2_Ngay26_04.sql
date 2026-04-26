@@ -1,0 +1,33 @@
+SELECT * FROM products 
+WHERE category = 'Drink' 
+  AND price BETWEEN 10000 AND 50000 
+  AND stock > 0;
+
+SELECT * FROM customers 
+WHERE full_name LIKE 'Nguyen %' 
+   OR address = 'Hanoi';
+
+SELECT 
+    o.id AS order_id, 
+    o.order_date, 
+    o.status, 
+    c.full_name AS customer_name
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+ORDER BY o.order_date DESC;
+
+SELECT 
+    c.full_name AS customer_name, 
+    o.order_date, 
+    p.product_name, 
+    od.quantity, 
+    p.price AS unit_price
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+JOIN order_details od ON o.id = od.order_id
+JOIN products p ON od.product_id = p.id;
+
+SELECT c.*
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.id IS NULL;
